@@ -33,40 +33,14 @@ class TitleBanner extends StatelessWidget {
             decoration: accent.texture,
             child: Stack(
               children: [
-                // Centrées en hauteur, chacune sur la moitié de la largeur
-                // (sans se chevaucher) : la moitié droite de la croix
-                // occitane, collée au bord gauche, et la moitié gauche du
-                // lion, collée au bord droit.
-                Positioned(
-                  left: 0,
-                  top: 0,
-                  bottom: 0,
-                  child: _half(
-                    const _Emblem(
-                      'assets/croix-occitane.jpg',
-                      size: width,
-                      color: _emblemColor,
-                      // Rouge sur fond blanc ou transparent.
-                      alphaFrom: 1,
-                    ),
-                    right: true,
-                  ),
-                ),
-                Positioned(
-                  right: 0,
-                  top: 0,
-                  bottom: 0,
-                  child: _half(
-                    const _Emblem(
-                      'assets/black-silhouette-of-a-rampant-lion-heraldic-symbol-vector.jpg',
-                      size: width,
-                      color: _emblemColor,
-                      // Noir sur fond blanc, avec plus de marge : agrandi
-                      // pour paraître de la taille de la croix.
-                      alphaFrom: 0,
-                      scale: 1.6,
-                    ),
-                    right: false,
+                // Le blason, centré, sur toute la largeur.
+                const Center(
+                  child: _Emblem(
+                    'assets/blason.png',
+                    size: width,
+                    color: _emblemColor,
+                    // Noir sur fond blanc.
+                    alphaFrom: 0,
                   ),
                 ),
                 // Par-dessus, le texte, centré (au-dessus de l'échancrure).
@@ -107,21 +81,12 @@ class TitleBanner extends StatelessWidget {
       ),
     );
   }
-
-  /// Moitié droite ([right]) ou gauche de [child], l'autre moitié coupée.
-  static Widget _half(Widget child, {required bool right}) => ClipRect(
-    child: Align(
-      alignment: right ? Alignment.centerRight : Alignment.centerLeft,
-      widthFactor: 0.5,
-      child: child,
-    ),
-  );
 }
 
-/// Couleur des emblèmes : blanc transparent.
+/// Couleur du blason : blanc transparent.
 const _emblemColor = Color(0x40FFFFFF);
 
-/// Emblème de la bannière : une image dessinée d'une seule [color], son
+/// Blason de la bannière : une image dessinée d'une seule [color], son
 /// fond blanc rendu transparent. L'opacité vient du canal [alphaFrom]
 /// de l'image (0 : rouge, 1 : vert), qui vaut 1 sur le blanc et 0 sur le
 /// motif : opacité = opacité de l'image − ce canal.
@@ -131,7 +96,6 @@ class _Emblem extends StatelessWidget {
     required this.size,
     required this.color,
     required this.alphaFrom,
-    this.scale = 1,
   });
 
   /// Côté du carré de l'image.
@@ -140,9 +104,6 @@ class _Emblem extends StatelessWidget {
   final String asset;
   final Color color;
   final int alphaFrom;
-
-  /// Agrandissement du dessin, sans changer la place prise.
-  final double scale;
 
   @override
   Widget build(BuildContext context) {
@@ -166,10 +127,7 @@ class _Emblem extends StatelessWidget {
           0,
         ],
       ]),
-      child: Transform.scale(
-        scale: scale,
-        child: Image.asset(asset, width: size, height: size),
-      ),
+      child: Image.asset(asset, width: size, height: size),
     );
   }
 }
