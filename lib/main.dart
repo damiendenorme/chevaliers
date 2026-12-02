@@ -339,8 +339,9 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: const TitleBanner(),
               ),
             ),
-            // En haut à droite, à l'écart des bords : Discord, puis Instagram
-            // dessous, de même largeur, aux couleurs de la page affichée.
+            // En haut à droite, à l'écart des bords : Discord, puis Facebook
+            // et Instagram dessous, de même largeur, aux couleurs de la page
+            // affichée.
             Positioned(
               top: 12,
               right: 12,
@@ -355,6 +356,11 @@ class _MyHomePageState extends State<MyHomePage> {
                         Icon(Icons.discord, size: 18),
                         'Discord',
                         url: _discord,
+                      ),
+                      _SocialPlate(
+                        Icon(Icons.facebook, size: 18),
+                        'Facebook',
+                        url: _facebook,
                       ),
                       _SocialPlate(
                         FaIcon(FontAwesomeIcons.instagram, size: 18),
@@ -409,6 +415,12 @@ class _SocialPlate extends StatelessWidget {
 
 /// Invitation au Discord du club.
 const _discord = 'https://discord.gg/XMmFY4w3e';
+
+/// Page Facebook du club.
+const _facebook =
+    'https://www.facebook.com/people/Les-chevaliers-de-la-Gardiole-et-Aumois/'
+    '61597280244039/?mibextid=wwXIfr&rdid=p77QaOHzV7SRMK87&share_url='
+    'https%3A%2F%2Fwww.facebook.com%2Fshare%2F19oQdghLJx%2F%3Fmibextid%3DwwXIfr';
 
 /// Page Instagram du club.
 const _instagram =

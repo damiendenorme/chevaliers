@@ -75,12 +75,14 @@ void main() {
     final screenRect = tester.getRect(find.byType(MyHomePage));
     expect(plate.top, screenRect.top + 12);
     expect(plate.right, screenRect.right - 12);
-    // Instagram dessous, de même largeur ; plus de Facebook.
+    // Facebook puis Instagram dessous, de même largeur.
+    final facebook = plateOf('Facebook');
     final instagram = plateOf('Instagram');
-    expect(instagram.top, greaterThan(plate.bottom));
+    expect(facebook.top, greaterThan(plate.bottom));
+    expect(instagram.top, greaterThan(facebook.bottom));
+    expect(facebook.width, plate.width);
     expect(instagram.width, plate.width);
-    expect(instagram.right, plate.right);
-    expect(find.text('Facebook'), findsNothing);
+    expect(facebook.right, plate.right);
 
     final screen = tester.getRect(find.byType(MyHomePage));
     await tester.tap(find.byType(SectionButton).first);
